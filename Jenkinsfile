@@ -44,15 +44,17 @@ pipeline {
                     passwordVariable: 'DOCKER_TOKEN'
                 )]) {
                     sh '''
-                        set +x
-                        DOCKER_CONFIG="$(mktemp -d)"
-                        export DOCKER_CONFIG
-                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+    set +x
+    docker_endpoint="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
 
-                        printf '%s\\n' "$DOCKER_TOKEN" |
-                            docker login --username "$DOCKER_USER" --password-stdin
-                        docker push "$IMAGE"
-                    '''
+    DOCKER_CONFIG="$(mktemp -d)"
+    export DOCKER_CONFIG
+    trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+    printf '%s\\n' "$DOCKER_TOKEN" |
+        docker login --username "$DOCKER_USER" --password-stdin
+    docker --host "$docker_endpoint" push "$IMAGE"
+'''
                 }
             }
         }
