@@ -7,8 +7,9 @@ pipeline {
     }
 
     environment {
-        IMAGE = 'thahaifteqar/simple-calculator-jenkins:latest'
-    }
+    IMAGE = 'thahaifteqar/simple-calculator-jenkins:latest'
+    PATH = "/Users/macbookpro/.docker/bin:${env.PATH}"
+}
 
     stages {
         stage('Validate') {
