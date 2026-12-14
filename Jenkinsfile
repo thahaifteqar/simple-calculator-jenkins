@@ -2,8 +2,9 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven'
-    }
+    jdk 'CalculatorJDK'
+    maven 'Maven'
+}
 
     stages {
         stage('Validate') {
